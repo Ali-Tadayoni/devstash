@@ -2,6 +2,7 @@ import { FolderPlus, Plus, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SidebarTrigger } from "@/components/ui/sidebar";
 
 export function TopBar() {
   return (
@@ -10,8 +11,12 @@ export function TopBar() {
         <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-semibold">
           S
         </div>
-        <span className="text-sm font-semibold tracking-tight">DevStash</span>
+        <span className="hidden text-sm font-semibold tracking-tight sm:inline">
+          DevStash
+        </span>
       </div>
+
+      <SidebarTrigger />
 
       <div className="flex flex-1 justify-center">
         <div className="relative w-full max-w-xl">
@@ -22,20 +27,20 @@ export function TopBar() {
             aria-label="Search items"
             className="h-9 pl-8 pr-16"
           />
-          <kbd className="pointer-events-none absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-1 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+          <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-flex">
             <span className="text-xs">⌘</span>K
           </kbd>
         </div>
       </div>
 
       <div className="flex items-center gap-2">
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" className="hidden md:inline-flex">
           <FolderPlus />
           New Collection
         </Button>
         <Button size="sm">
           <Plus />
-          New Item
+          <span className="hidden sm:inline">New Item</span>
         </Button>
       </div>
     </header>
